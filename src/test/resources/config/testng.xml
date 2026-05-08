@@ -1,0 +1,39 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="AdminPanelSuite" parallel="tests" thread-count="2">
+
+    <listeners>
+        <listener class-name="listener.TestListener"/>
+    </listeners>
+
+    <test name="FormTest">
+        <classes>
+            <class name="tests.FormTest"/>
+        </classes>
+    </test>
+
+    <test name="TableTest">
+        <classes>
+            <class name="tests.TableTest"/>
+        </classes>
+    </test>
+
+    <test name="AlertTest">
+        <classes>
+            <class name="tests.AlertTest"/>
+        </classes>
+    </test>
+
+    <test name="DynamicTest">
+        <classes>
+            <class name="tests.DynamicTest"/>
+        </classes>
+    </test>
+
+    <test name="FrameTest">
+        <classes>
+            <class name="tests.FrameTest"/>
+        </classes>
+    </test>
+
+</suite>

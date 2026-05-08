@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Table Fixture</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        table { border-collapse: collapse; margin-bottom: 24px; min-width: 520px; }
+        th, td { border: 1px solid #999; padding: 8px 12px; }
+        th { cursor: pointer; background: #eee; }
+        button { padding: 8px 12px; }
+    </style>
+</head>
+<body>
+<h1>Table Fixture</h1>
+
+<h2>Sortable Table</h2>
+<table id="sortableTable">
+    <thead>
+    <tr>
+        <th data-column="0">Last Name</th>
+        <th data-column="1">First Name</th>
+        <th data-column="2">Due</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr><td>Smith</td><td>John</td><td>$50.00</td></tr>
+    <tr><td>Bach</td><td>Frank</td><td>$51.00</td></tr>
+    <tr><td>Doe</td><td>Jason</td><td>$100.00</td></tr>
+    <tr><td>Conway</td><td>Tim</td><td>$50.00</td></tr>
+    </tbody>
+</table>
+
+<h2>Paged Table</h2>
+<table id="pagedTable">
+    <thead>
+    <tr>
+        <th>Student Name</th>
+        <th>Class Level</th>
+        <th>Major</th>
+    </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+<button id="nextPage">Next</button>
+
+<script>
+    document.querySelector("#sortableTable th").addEventListener("click", function () {
+        const tbody = document.querySelector("#sortableTable tbody");
+        const rows = Array.from(tbody.querySelectorAll("tr"));
+        rows.sort((left, right) => left.cells[0].innerText.localeCompare(right.cells[0].innerText));
+        tbody.replaceChildren(...rows);
+    });
+
+    const pages = [
+        [
+            ["John Doe", "Senior", "Computer Science"],
+            ["Jane Smith", "Junior", "Biology"],
+            ["Alice Johnson", "Sophomore", "Mathematics"]
+        ],
+        [
+            ["Bob Williams", "Freshman", "Physics"],
+            ["Emma Brown", "Senior", "Engineering"],
+            ["Michael Davis", "Junior", "Chemistry"]
+        ]
+    ];
+    let currentPage = 0;
+
+    function renderPage() {
+        const tbody = document.querySelector("#pagedTable tbody");
+        tbody.replaceChildren(...pages[currentPage].map(row => {
+            const tr = document.createElement("tr");
+            row.forEach(value => {
+                const td = document.createElement("td");
+                td.innerText = value;
+                tr.appendChild(td);
+            });
+            return tr;
+        }));
+    }
+
+    document.querySelector("#nextPage").addEventListener("click", function () {
+        currentPage = 1;
+        renderPage();
+    });
+    renderPage();
+</script>
+</body>
+</html>
